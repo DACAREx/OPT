@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-toolbar color="primary">
+
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Ajustes</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-list>
+    <ion-list-header>
+      Apariencia
+    </ion-list-header>
+
+    <ion-item>
+      <ion-label>Modo oscuro</ion-label>
+
+      <ion-toggle
+        [checked]="settingsService.isDarkMode()"
+        (ionChange)="onToggleChange($event)">
+      </ion-toggle>
+
+    </ion-item>
+  </ion-list>
+
+</ion-content>

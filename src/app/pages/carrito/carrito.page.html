@@ -1,0 +1,43 @@
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mi carrito</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <h1>Mi cesta de compra</h1>
+
+  <div *ngIf="carritoService.productos.length === 0">
+    <p>Tu carrito está vacío.</p>
+  </div>
+
+  <ion-list *ngIf="carritoService.productos.length > 0">
+
+    <ion-item *ngFor="let producto of carritoService.productos; let i = index">
+
+  <ion-thumbnail slot="start">
+    <img [src]="producto.imagen" [alt]="producto.nombre">
+  </ion-thumbnail>
+
+  <ion-label>
+    <h2>{{ producto.nombre }}</h2>
+    <p>{{ producto.precio }} €</p>
+  </ion-label>
+
+  <ion-button color="danger" (click)="quitarProducto(i)">
+    Eliminar
+  </ion-button>
+
+</ion-item>
+
+  </ion-list>
+
+  <div *ngIf="carritoService.productos.length > 0">
+
+    <h2>Total: {{ carritoService.calcularTotal() }} €</h2>
+
+  </div>
+
+</ion-content>

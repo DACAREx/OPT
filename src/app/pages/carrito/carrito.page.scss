@@ -1,0 +1,8 @@
+ion-thumbnail {
+  --size: 70px;
+  --border-radius: 8px;
+}
+
+ion-thumbnail img {
+  object-fit: contain;
+}

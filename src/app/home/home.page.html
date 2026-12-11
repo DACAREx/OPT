@@ -1,21 +1,91 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title> Blank </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mi tienda online</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-icon name="heart-outline"></ion-icon>
+
+      <ion-button routerLink="/carrito" fill="clear" color="light">
+        <ion-icon name="cart-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+
+      <ion-button routerLink="/ajustes" fill="clear" color="light">
+        <ion-icon name="settings-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>
-      Start with Ionic
-      <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a>
-    </p>
-  </div>
+  <h1>Catálogo de productos</h1>
+
+  <p>
+    <ion-icon name="search-outline"></ion-icon>
+    Encuentra los mejores productos tecnológicos.
+  </p>
+
+  <ion-button expand="block" (click)="mostrarFormulario = !mostrarFormulario">
+    {{ mostrarFormulario ? 'Cancelar' : 'Añadir producto' }}
+  </ion-button>
+
+  <form *ngIf="mostrarFormulario" (ngSubmit)="agregarProducto()">
+
+    <h2>Nuevo producto</h2>
+
+    <ion-item>
+      <ion-label position="floating">Nombre</ion-label>
+      <ion-input
+        name="nombre"
+        [(ngModel)]="nuevoProducto.nombre"
+        required>
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Descripción</ion-label>
+      <ion-textarea
+        name="descripcion"
+        [(ngModel)]="nuevoProducto.descripcion"
+        required>
+      </ion-textarea>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">Precio (€)</ion-label>
+      <ion-input
+        type="number"
+        name="precio"
+        [(ngModel)]="nuevoProducto.precio"
+        min="0.01"
+        required>
+      </ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="floating">URL de la imagen</ion-label>
+      <ion-input
+        type="url"
+        name="imagen"
+        [(ngModel)]="nuevoProducto.imagen"
+        required>
+      </ion-input>
+    </ion-item>
+
+    <ion-button expand="block" type="submit">
+      Guardar producto
+    </ion-button>
+
+  </form>
+
+  <ion-grid>
+    <ion-row class="ion-align-items-stretch">
+
+      <ion-col size="12" size-md="6" size-lg="4" *ngFor="let producto of productos">
+        <app-producto-item [producto]="producto"></app-producto-item>
+      </ion-col>
+
+    </ion-row>
+  </ion-grid>
+
 </ion-content>
